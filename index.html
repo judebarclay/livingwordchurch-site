@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Living Word Church</title>
+<meta name="description" content="Experience Jesus. A Spirit-filled, Bible-believing church in Midland, Michigan. Sundays 10 AM & 6 PM, Thursdays 7 PM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=Anton&display=swap">
+<style>
+:root{--paper:#fff;--ink:#0a0a0a;--soft:#f2f2f0;--muted:#6b6b6b;--line:#e4e4e1;--live:#ff2d2d;
+--sans:"Helvetica Now Display","Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;--serif:"Instrument Serif","Times New Roman",serif;--cond:"Anton","Helvetica Neue Condensed","Arial Narrow",sans-serif;color-scheme:light}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}a{color:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--live);outline-offset:3px}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding-inline:20px}
+h1,h2,h3{margin:0;text-wrap:balance}p{margin:0}
+.caps{font-weight:900;text-transform:uppercase;letter-spacing:-.045em;line-height:.86}
+.it{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.02em}
+.label{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+.dark{background:var(--ink);color:var(--paper)}
+.muted{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;border-radius:99px;padding:13px 24px;font-weight:700;font-size:16px;background:var(--ink);color:var(--paper);border:2px solid var(--ink);white-space:nowrap;cursor:pointer;font-family:inherit}
+.btn.line{background:transparent;color:var(--ink)}
+.dark .btn{background:var(--paper);color:var(--ink);border-color:var(--paper)}.dark .btn.line{background:transparent;color:var(--paper)}
+.btn.sm{padding:8px 16px;font-size:14px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}.ctas.c{justify-content:center}
+</style>
+</head>
+<body>
+
+<!-- live bar -->
+<style>
+.livebar{background:var(--ink);color:var(--paper);font-size:14px}
+.livebar .wrap{display:flex;align-items:center;justify-content:center;gap:12px;padding-block:10px;flex-wrap:wrap;text-align:center}
+.livebar button{font:inherit;font-weight:700;background:var(--paper);color:var(--ink);border:0;border-radius:99px;padding:6px 14px;cursor:pointer}
+.pill-live{display:inline-flex;align-items:center;gap:6px;background:var(--live);color:#fff;border-radius:99px;padding:3px 10px 3px 8px;font-weight:800;font-size:12px;letter-spacing:.06em}
+.pill-live::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.25}}
+</style>
+<div class="livebar" data-live-bar hidden><div class="wrap"><span class="pill-live">LIVE</span><span><span data-live-name>Sunday Service</span> is streaming right now.</span><button type="button" data-open-live>Watch now</button></div></div>
+
+<!-- nav -->
+<style>
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:rgba(255,255,255,.88);backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+.mark{text-decoration:none;display:inline-flex;align-items:baseline;gap:5px;white-space:nowrap;line-height:1}
+.mark b{font-weight:900;text-transform:uppercase;letter-spacing:-.04em;font-size:20px;line-height:1}
+.mark i{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;font-size:23px;letter-spacing:-.01em;line-height:1}
+.links{display:flex;gap:24px;font-size:14px;font-weight:600}.links a{text-decoration:none}.links a:hover,.links a[aria-current]{text-decoration:underline;text-underline-offset:5px}
+.nav .r{display:flex;align-items:center;gap:10px}
+.menu-btn{display:none;font:inherit;font-weight:700;font-size:14px;background:transparent;border:2px solid var(--ink);border-radius:99px;padding:6px 14px;cursor:pointer}
+.drawer{position:fixed;inset:0;z-index:40;background:var(--paper);padding:20px;overflow:auto}
+.drawer .top{display:flex;justify-content:space-between;align-items:center;height:40px}
+.drawer nav{display:grid;gap:2px;margin-top:20px}
+.drawer nav a{text-decoration:none;font-weight:900;text-transform:uppercase;letter-spacing:-.04em;font-size:clamp(34px,9vw,52px);line-height:1.05}
+@media (max-width:980px){.links{display:none}.menu-btn{display:inline-block}}
+@media (max-width:420px){.nav .btn.sm{display:none}}
+</style>
+<header class="nav"><div class="wrap">
+<a class="mark" href="#home" aria-label="Home"><b data-b="word1">Living Word</b><i data-b="word2">Church</i></a>
+<nav class="links" aria-label="Main"><a href="#visit" data-nav="visit">Plan a Visit</a><a href="#watch" data-nav="watch">Watch</a><a href="#next-steps" data-nav="next-steps">Next Steps</a><a href="#story" data-nav="story">Our Story</a><a href="#give" data-nav="give">Give</a></nav>
+<div class="r"><a class="btn sm" href="#visit">Plan a visit</a><button class="menu-btn" type="button" data-menu aria-expanded="false">Menu</button></div>
+</div></header>
+<div class="drawer" data-drawer hidden>
+<div class="top"><a class="mark" href="#home"><b data-b="word1">Living Word</b><i data-b="word2">Church</i></a><button class="menu-btn" style="display:inline-block" type="button" data-menu-close>Close</button></div>
+<nav><a href="#home">Home</a><a href="#visit">Plan a Visit</a><a href="#watch">Watch</a><a href="#next-steps">Next Steps</a><a href="#story">Our Story</a><a href="#leadership">Leadership</a><a href="#prayer">Prayer</a><a href="#give">Give</a></nav>
+</div>
+
+<!-- ================= HOME ================= -->
+<main class="pg" data-page="home">
+<style>
+.hero{padding-block:clamp(48px,8vw,96px) clamp(28px,4vw,44px);text-align:center}
+.hero .label{color:var(--muted)}.hero h1{margin-top:22px}
+.hero h1 .caps{display:block;font-size:clamp(44px,12.4vw,178px)}
+.hero h1 .it{display:block;font-size:clamp(64px,15vw,220px);line-height:.8;margin-top:-.02em}
+.hero .lede{font-size:clamp(18px,2vw,22px);color:var(--muted);max-width:34ch;margin:28px auto 30px;line-height:1.35}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding-inline:10px}
+.strip figure{margin:0;overflow:hidden;border-radius:8px;background:var(--soft);aspect-ratio:4/5}
+.strip img{width:100%;height:100%;object-fit:cover}
+@media (max-width:760px){.strip{grid-template-columns:1fr 1fr}}
+</style>
+<section class="hero"><div class="wrap">
+<p class="label" data-b="eyebrow">Living Word Church · Midland, Michigan</p>
+<h1><span class="caps">Experience</span><span class="it">Jesus.</span></h1>
+<p class="lede">A Spirit-filled, Bible-believing church preaching the uncompromised Word of God.</p>
+<div class="ctas c"><a class="btn" href="#visit">Plan your visit</a><button class="btn line" type="button" data-open-live>Watch live</button></div>
+</div></section>
+<div class="strip" aria-label="Photos from services">
+<figure><img src="img/josh.jpg" alt="Josh Barclay speaking at Living Word Church"></figure>
+<figure><img src="img/kneel.jpg" alt="Worship leader kneeling in prayer"></figure>
+<figure><img src="img/give-man.jpg" alt="Man smiling while serving during the offering"></figure>
+<figure><img src="img/smile.jpg" alt="Woman smiling during a service"></figure>
+</div>
+
+<style>
+.life{padding-block:clamp(80px,11vw,150px) clamp(40px,6vw,80px)}
+.life-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(36px,5vw,64px)}
+.life h2{font-size:clamp(54px,10vw,140px)}
+.life h2 .it{display:block;font-size:1.12em;line-height:.85}
+.life-head p{font-size:19px;color:var(--muted);max-width:36ch}
+.moments{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.moment{margin:0;position:relative;overflow:hidden;border-radius:10px;aspect-ratio:4/5;background:var(--ink)}
+.moment img{width:100%;height:100%;object-fit:cover}
+.moment figcaption{position:absolute;inset:auto 0 0 0;padding:60px 18px 16px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.72));font-weight:800;text-transform:uppercase;letter-spacing:-.02em;font-size:clamp(18px,2vw,24px);line-height:1.05}
+.facts4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:clamp(40px,6vw,72px)}
+.fact{border-top:2px solid var(--ink);padding-top:16px;min-width:0}
+.fact h3{font-size:21px;font-weight:800;letter-spacing:-.02em;text-transform:uppercase;line-height:1.05}
+.fact p{color:var(--muted);margin-top:8px;font-size:16px}
+.story-cta{margin-top:clamp(40px,6vw,72px);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:var(--soft);border-radius:12px;padding:clamp(24px,3vw,40px)}
+.story-cta h3{font-size:clamp(26px,3.4vw,44px);font-weight:900;text-transform:uppercase;letter-spacing:-.04em;line-height:.95}
+.story-cta h3 .it{font-size:1.1em}
+@media (max-width:900px){.life-head{grid-template-columns:1fr}.facts4{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.moment figcaption{font-size:15px;padding:50px 12px 12px;overflow-wrap:anywhere}.moments{grid-template-columns:1fr 1fr}.facts4{grid-template-columns:1fr}}
+</style>
+<section class="life"><div class="wrap">
+<div class="life-head"><h2 class="caps">Life here<span class="it">is changed.</span></h2><p>Every week, people meet Jesus here. They get healed, restored, baptized, and sent out. This is what a service and life together looks like.</p></div>
+<div class="moments">
+<figure class="moment"><img src="img/m-worship.jpg" alt="Congregation worshipping with hands raised" loading="lazy"><figcaption>Powerful worship</figcaption></figure>
+<figure class="moment"><img src="img/m-word.jpg" alt="Pastor preaching" loading="lazy"><figcaption>The Word, uncompromised</figcaption></figure>
+<figure class="moment"><img src="img/m-prayer.jpg" alt="Ministers praying for people" loading="lazy"><figcaption>Prayer &amp; ministry</figcaption></figure>
+<figure class="moment"><img src="img/m-baptism.jpg" alt="A baptism" loading="lazy"><figcaption>Baptisms</figcaption></figure>
+<figure class="moment"><img src="img/m-kids.jpg" alt="A child worshipping with raised hands" loading="lazy"><figcaption>Kids who love Jesus</figcaption></figure>
+<figure class="moment"><img src="img/m-outreach.jpg" alt="Two men embracing at an outreach" loading="lazy"><figcaption>Serving our city</figcaption></figure>
+</div>
+<div class="facts4">
+<div class="fact"><h3>Worship</h3><p>Passionate, Spirit-led worship that makes room for God to move.</p></div>
+<div class="fact"><h3>The Word</h3><p>Practical, uncompromised Bible teaching you can live out on Monday.</p></div>
+<div class="fact"><h3>His presence</h3><p>A strong sense of God's presence. A true Book of Acts church.</p></div>
+<div class="fact"><h3>Sent out</h3><p>Missionaries, ministers and leaders have been raised up in this house.</p></div>
+</div>
+<div class="story-cta"><h3>Got a story of what <span class="it">God has done?</span></h3><a class="btn" href="https://livingwordmi.churchcenter.com/people/forms/965780" target="_blank" rel="noopener">Share it with us</a></div>
+</div></section>
+
+<style>
+.visit-band{border-block:1px solid var(--line)}
+.visit-band .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;padding-block:36px;align-items:start}
+.visit-band .k{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.visit-band .v{font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-top:6px}
+@media (max-width:860px){.visit-band .wrap{grid-template-columns:1fr 1fr}}
+</style>
+<section class="visit-band"><div class="wrap">
+<div><div class="k">Sundays</div><div class="v">10 AM &amp; 6 PM</div></div>
+<div><div class="k">Thursdays</div><div class="v">7 PM</div></div>
+<div><div class="k">Where</div><div class="v">2010 N Stark Road<br>Midland, MI 48642</div></div>
+<div><div class="k">Good to know</div><div class="v">Free parking. About 90 minutes. Kids' ministry every service.</div></div>
+</div></section>
+
+<style>
+.watch .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,80px);align-items:center;padding-block:clamp(72px,10vw,140px)}
+.watch h2{font-size:clamp(56px,9vw,128px)}.watch h2 .it{display:block;font-size:1.1em;line-height:.85}
+.watch .copy{display:grid;gap:22px;justify-items:start}.watch .copy p{color:#bdbdbd;font-size:19px;max-width:38ch}
+.times-row{display:flex;flex-wrap:wrap;gap:10px}.times-row span{border:1px solid #3a3a3a;border-radius:99px;padding:6px 14px;font-size:14px;font-weight:600}
+.watch figure{margin:0;border-radius:12px;overflow:hidden;aspect-ratio:4/5;background:#111}.watch figure img{width:100%;height:100%;object-fit:cover}
+@media (max-width:860px){.watch .wrap{grid-template-columns:1fr}}
+</style>
+<section class="watch dark"><div class="wrap">
+<div><h2 class="caps">Watch<span class="it">online.</span></h2><div class="copy" style="margin-top:28px"><p>Can't be here in person? Catch every service live or watch it back any time on YouTube and in our Base app.</p>
+<div class="times-row"><span>Sun 10 AM</span><span>Sun 6 PM</span><span>Thu 7 PM</span></div>
+<div class="ctas"><button class="btn" type="button" data-open-live>Watch live</button><a class="btn line" href="#watch">Watch past services</a></div></div></div>
+<figure><img src="img/crowd.jpg" alt="Congregation gathered for a service" loading="lazy"></figure>
+</div></section>
+
+<style>
+.steps{padding-block:clamp(72px,10vw,140px)}
+.steps-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(36px,5vw,64px)}
+.steps-head h2{font-size:clamp(54px,9vw,128px)}.steps-head p{color:var(--muted);max-width:32ch;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.tile{border-radius:10px;padding:clamp(24px,3vw,36px);min-width:0;display:grid;gap:14px;align-content:space-between;min-height:300px;background:var(--soft);text-decoration:none}
+.tile h3{font-size:clamp(34px,4vw,54px)}.tile p{font-size:16px;color:var(--muted);max-width:40ch}
+.tile.dark{background:var(--ink);color:var(--paper)}.tile.dark p{color:#bdbdbd}
+.t-bap{grid-column:span 7;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:0;overflow:hidden;align-items:stretch}
+.t-bap .txt{padding:clamp(24px,3vw,36px);display:grid;align-content:space-between;gap:14px}
+.t-bap img{width:100%;height:100%;object-fit:cover;min-height:300px}
+.t-pray{grid-column:span 5}.t-care{grid-column:span 5}
+.t-care h3{font-family:var(--cond);font-weight:400;text-transform:uppercase;letter-spacing:0;line-height:.92;font-size:clamp(44px,5.4vw,76px)}
+.t-yes{grid-column:span 7;background:var(--paper);border:2px solid var(--ink)}
+.path{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s}
+.path li{counter-increment:s;border-top:2px solid var(--ink);padding-top:10px;font-weight:700;font-size:15px;line-height:1.25}
+.path li::before{content:counter(s);display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:34px;line-height:1;margin-bottom:6px}
+@media (max-width:960px){.t-bap,.t-pray,.t-care,.t-yes{grid-column:span 12}}
+@media (max-width:560px){.t-bap{grid-template-columns:1fr}.t-bap img{aspect-ratio:16/10;height:auto;min-height:0}.path{grid-template-columns:1fr 1fr}}
+</style>
+<section class="steps"><div class="wrap">
+<div class="steps-head"><h2 class="caps">Next<span class="it"> step.</span></h2><p>Wherever you are with God, there's a simple next step for you.</p></div>
+<div class="grid">
+<div class="tile t-bap"><div class="txt"><h3 class="caps">I'd like to get <span class="it">baptized</span></h3><p>Water baptism is a public declaration of your faith in Jesus. Let us know and we'll set it up.</p><div class="ctas"><a class="btn" href="https://livingwordmi.churchcenter.com/people/forms/955187" target="_blank" rel="noopener">Get baptized</a></div></div><img src="img/t-baptized.jpg" alt="A baptism in the water" loading="lazy"></div>
+<div class="tile t-pray dark"><h3 class="caps">Need <span class="it">prayer?</span></h3><p>Our prayer team listens, prays and stands in faith with you. Call 989-835-4562 or send a request.</p><div class="ctas"><a class="btn" href="#prayer">Get prayer</a></div></div>
+<div class="tile t-care"><h3>We're here for you.</h3><p>Talk to our Flock Care Minister. Whatever you're facing, you don't have to face it alone.</p><div class="ctas"><a class="btn line" href="#prayer">Talk to a pastor</a></div></div>
+<div class="tile t-yes"><h3 class="caps">Said yes to <span class="it">Jesus?</span></h3><ol class="path"><li>Tell us you've decided</li><li>Get baptized</li><li>Take the Membership Class</li><li>Find your place: Kids, Youth, Adults</li></ol><div class="ctas"><a class="btn" href="#know-jesus">Start here</a><a class="btn line" href="#next-steps">All next steps</a></div></div>
+</div></div></section>
+
+<style>
+.mins{border-top:1px solid var(--line);padding-block:clamp(72px,10vw,140px)}
+.mins h2{font-size:clamp(54px,9vw,128px);margin-bottom:clamp(36px,5vw,64px)}.mins h2 .it{font-size:1.1em}
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.min{display:grid;gap:14px;align-content:start;min-width:0;text-decoration:none}
+.min .ph{border-radius:10px;overflow:hidden;aspect-ratio:4/5;background:var(--ink)}.min .ph img{width:100%;height:100%;object-fit:cover}
+.min h3{font-size:30px;font-weight:900;text-transform:uppercase;letter-spacing:-.03em;line-height:1}.min p{color:var(--muted);font-size:16px}
+.min .go{font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+@media (max-width:860px){.mgrid{grid-template-columns:1fr}.min .ph{aspect-ratio:16/11}}
+</style>
+<section class="mins"><div class="wrap">
+<h2 class="caps">For every <span class="it">age.</span></h2>
+<div class="mgrid">
+<a class="min" href="#kids"><div class="ph"><img src="img/min-kids.jpg" alt="Child with hands raised in worship" loading="lazy"></div><h3>Kids</h3><p>Fun, safe, Bible-based ministry for kids and a nursery, during every service.</p><span class="go">Explore Kids</span></a>
+<a class="min" href="#youth"><div class="ph"><img src="img/min-youth.jpg" alt="Two youth smiling together" loading="lazy"></div><h3>Youth</h3><p>Sunday nights at 5:30 PM. Worship, friends, real conversations and fun.</p><span class="go">Explore Youth</span></a>
+<a class="min" href="#adults"><div class="ph"><img src="img/min-adults.jpg" alt="Adults worshipping together" loading="lazy"></div><h3>Adults</h3><p>Services, Membership Class, SMTI, prayer and care. Everything we do for adults.</p><span class="go">Explore Adults</span></a>
+</div></div></section>
+
+<style>
+.story .wrap{padding-block:clamp(72px,10vw,140px)}
+.story-top{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(32px,6vw,96px);align-items:start}
+.year{font-size:clamp(90px,13vw,190px);font-weight:900;letter-spacing:-.07em;line-height:.8}.year-cap{color:#9a9a9a;margin-top:18px;font-size:15px}
+.story-text{display:grid;gap:20px;font-size:clamp(18px,1.8vw,21px);line-height:1.5;color:#d6d6d6;justify-items:start}
+.story-text .lead{font-size:clamp(30px,3.6vw,48px);line-height:1.02;color:#fff;font-weight:800;letter-spacing:-.035em;text-transform:uppercase}.story-text .lead .it{text-transform:none;font-weight:400}
+.reel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;margin-top:clamp(48px,7vw,96px);-webkit-overflow-scrolling:touch}
+.reel figure{margin:0;flex:0 0 auto;scroll-snap-align:start;min-width:0}
+.reel img{height:clamp(300px,34vw,440px);width:auto;border-radius:6px}
+.reel figcaption{color:#9a9a9a;font-size:14px;margin-top:10px;max-width:30ch}
+.reel-btns{display:flex;gap:8px;margin-top:6px}
+.reel-btns button{width:44px;height:44px;border-radius:50%;border:1px solid #444;background:transparent;color:#fff;font-size:18px;cursor:pointer}
+@media (max-width:860px){.story-top{grid-template-columns:1fr}}
+</style>
+<section class="story dark"><div class="wrap">
+<div class="story-top"><div><div class="year">1981</div><p class="year-cap">The year it began, in Midland, Michigan.</p></div>
+<div class="story-text"><p class="lead">A call from the battlefield. <span class="it">A church that never stopped.</span></p>
+<p>While serving in Vietnam, Pastor Mark T. Barclay received a life-changing call from God. After Bible college he was led to start a church in his home state of Michigan. In 1981, Living Word Church was founded in Midland.</p>
+<p>What started as a step of obedience is now a strong, faith-filled church committed to teaching God's Word, raising up believers and reaching the world with the Gospel.</p>
+<a class="btn" href="#story">Read our story</a></div></div>
+<div class="reel" data-reel aria-label="Photos from our history">
+<figure><img src="img/a-1980-crowd.jpg" alt="Gathering outside in the early years" loading="lazy"><figcaption>The early years</figcaption></figure>
+<figure><img src="img/a-dedication.jpg" alt="Congregation at the church dedication, May 1981" loading="lazy"><figcaption>Church dedication, May 1981</figcaption></figure>
+<figure><img src="img/a-mtb-preach.jpg" alt="Pastor Mark Barclay preaching in the early days" loading="lazy"><figcaption>Preaching the Word</figcaption></figure>
+<figure><img src="img/a-lake.jpg" alt="A baptism in the lake, 1980" loading="lazy"><figcaption>Baptism at the lake, 1980</figcaption></figure>
+<figure><img src="img/a-frame.jpg" alt="The church building going up" loading="lazy"><figcaption>The building goes up</figcaption></figure>
+<figure><img src="img/a-jaycee.jpg" alt="Jaycee Hall" loading="lazy"><figcaption>Jaycee Hall</figcaption></figure>
+<figure><img src="img/a-lot.jpg" alt="Cars and people gathered outside the church" loading="lazy"><figcaption>Sunday at the church</figcaption></figure>
+<figure><img src="img/a-teach.jpg" alt="Teaching at a seminar" loading="lazy"><figcaption>Teaching at SMTI</figcaption></figure>
+<figure><img src="img/a-smti-bap.jpg" alt="A baptism practice at SMTI" loading="lazy"><figcaption>SMTI baptism practice</figcaption></figure>
+<figure><img src="img/a-family.jpg" alt="A family in the early church" loading="lazy"><figcaption>Church family</figcaption></figure>
+</div>
+<div class="reel-btns"><button type="button" data-reel-prev aria-label="Previous photos">&#8592;</button><button type="button" data-reel-next aria-label="Next photos">&#8594;</button></div>
+</div></section>
+
+<style>
+.givehome{text-align:center;padding-block:clamp(80px,11vw,150px)}.givehome h2{font-size:clamp(64px,13vw,184px)}
+.givehome p{color:var(--muted);font-size:19px;max-width:36ch;margin:22px auto 30px}
+</style>
+<section class="givehome"><div class="wrap"><h2 class="caps">Give<span class="it" style="display:block;font-size:1.1em;line-height:.85">generously.</span></h2><p>Your giving helps us reach our community and the world with love, hope and the Gospel.</p><div class="ctas c"><a class="btn" href="http://pushpay.com/g/livingwordchurchmi" target="_blank" rel="noopener">Give now</a><a class="btn line" href="#give">Where it goes</a></div></div></section>
+</main>
+
+<!-- ================= PLAN A VISIT ================= -->
+<main class="pg" data-page="visit" hidden>
+<style>
+.ph-head{padding-block:clamp(56px,9vw,112px) clamp(28px,4vw,48px)}
+.ph-head .label{color:var(--muted)}.ph-head h1{font-size:clamp(52px,10.5vw,150px);margin-top:16px}.ph-head h1 .it{font-size:1.1em}
+.ph-head p.lede{font-size:clamp(18px,2vw,22px);color:var(--muted);max-width:42ch;margin-top:24px;line-height:1.35}
+.hero-img{margin:0;border-radius:12px;overflow:hidden;aspect-ratio:21/9;background:var(--ink)}.hero-img img{width:100%;height:100%;object-fit:cover}
+.sec{padding-block:clamp(56px,8vw,110px)}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,96px);align-items:start}
+.two h2{font-size:clamp(40px,6vw,84px)}
+@media (max-width:860px){.two{grid-template-columns:1fr}.hero-img{aspect-ratio:16/10}}
+details.faq{border-top:2px solid var(--ink)}details.faq:last-of-type{border-bottom:2px solid var(--ink)}
+details.faq summary{list-style:none;cursor:pointer;padding:20px 0;font-size:clamp(19px,2vw,24px);font-weight:800;letter-spacing:-.02em;display:flex;justify-content:space-between;gap:16px}
+details.faq summary::-webkit-details-marker{display:none}details.faq summary::after{content:"+";font-weight:400;font-size:28px;line-height:1}
+details.faq[open] summary::after{content:"\2212"}details.faq p{padding:0 0 22px;color:var(--muted);max-width:62ch}
+</style>
+<section class="ph-head"><div class="wrap"><p class="label">Plan a visit</p><h1 class="caps">Here's what<span class="it" style="display:block">to expect.</span></h1><p class="lede">Everything you need to know before your first Sunday.</p></div></section>
+<div class="wrap"><figure class="hero-img"><img src="img/visit-ext.jpg" alt="Living Word Church building along the road at sunset"></figure></div>
+<section class="sec"><div class="wrap two">
+<div><h2 class="caps">When &amp; <span class="it">where.</span></h2><p style="margin-top:20px;font-size:20px;line-height:1.4">Sundays at 10:00 a.m. &amp; 6:00 p.m.<br>Thursdays at 7:00 p.m.<br><br>2010 N Stark Road<br>Midland, MI 48642</p><div class="ctas" style="margin-top:24px"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=2010+N+Stark+Road+Midland+MI+48642" target="_blank" rel="noopener">Get directions</a></div></div>
+<div>
+<details class="faq" open><summary>What time are your services?</summary><p>We meet in person and online on Sundays at 10am and 6pm and Thursdays at 7pm.</p></details>
+<details class="faq"><summary>Do you have services for kids and youth?</summary><p>During Sunday services, kids are dismissed after praise to enjoy fun, age-appropriate ministry in safe, secure environments led by trusted volunteers. Our Youth Ministry meets on Sunday nights at 5:30 PM, a space designed just for them to grow in faith, build friendships and have a blast.</p></details>
+<details class="faq"><summary>Where do I park?</summary><p>There's a parking lot right on site. Just pull in and follow the signs. Parking is free and easy.</p></details>
+<details class="faq"><summary>How long do services last?</summary><p>About 90 minutes, with passionate worship and a practical, Bible-based message. Afterward, stick around and connect with others.</p></details>
+<details class="faq"><summary>What should I wear?</summary><p>We love to dress up for worship, but we want you to feel comfortable no matter what you wear. Jeans and a t-shirt or your Sunday best, you're welcome either way.</p></details>
+<details class="faq"><summary>Is the church wheelchair accessible?</summary><p>Yes. Our building meets all current wheelchair accessibility codes, so everyone has easy access to every part of our facility.</p></details>
+<details class="faq"><summary>What denomination are you?</summary><p>We're a non-denominational church. We simply focus on following Jesus, teaching the Bible and building a strong, faith-filled community.</p></details>
+<details class="faq"><summary>Can I watch online if I can't make it?</summary><p>Absolutely. Watch live or watch it back on our app and YouTube channel. <a href="#watch">Watch church online</a>.</p></details>
+<details class="faq"><summary>Can I talk to a pastor?</summary><p>Yes. Our Flock Care Minister is here to connect with you, pray with you and offer support. <a href="#prayer">Talk to a pastor</a>.</p></details>
+</div></div></section>
+</main>
+
+<!-- ================= WATCH ================= -->
+<main class="pg" data-page="watch" hidden>
+<section class="ph-head"><div class="wrap"><p class="label">Watch</p><h1 class="caps">Watch the<span class="it" style="display:block">latest service.</span></h1><p class="lede">Experience powerful worship, preaching and ministry every week. Missed the last service, or want to revisit a moment that spoke to you? This is the place.</p><div class="ctas" style="margin-top:28px"><button class="btn" type="button" data-open-live>Watch live</button><a class="btn line" href="https://www.youtube.com/@LivingWordChurchMidland" target="_blank" rel="noopener">Past services on YouTube</a></div></div></section>
+<div class="wrap"><figure class="hero-img"><img src="img/w-sanct.jpg" alt="Congregation worshipping during a Sunday service"></figure></div>
+<section class="sec"><div class="wrap two">
+<div><h2 class="caps">Connect<span class="it" style="display:block">online.</span></h2></div>
+<div style="display:grid;gap:28px;font-size:19px;line-height:1.45">
+<div><h3 style="font-size:26px;font-weight:900;text-transform:uppercase;letter-spacing:-.03em">Base, Living Word's app</h3><p class="muted" style="margin-top:8px">Stay connected to everything happening at Living Word Church with the Base app. Watch sermons, view upcoming events, give online and access resources, all in one place.</p></div>
+<div><h3 style="font-size:26px;font-weight:900;text-transform:uppercase;letter-spacing:-.03em">When we're live</h3><p class="muted" style="margin-top:8px">Sundays 10 AM &amp; 6 PM, Thursdays 7 PM (Eastern).</p></div>
+<div class="ctas"><a class="btn" href="https://www.youtube.com/@LivingWordChurchMidland" target="_blank" rel="noopener">YouTube</a><a class="btn line" href="https://www.facebook.com/livingwordchurchmidland" target="_blank" rel="noopener">Facebook</a><a class="btn line" href="https://www.instagram.com/livingwordchurchmidland/" target="_blank" rel="noopener">Instagram</a><a class="btn line" href="https://www.livingwordchurch.com/calendar" target="_blank" rel="noopener">Calendar</a></div>
+</div></div></section>
+</main>
+
+<!-- ================= NEXT STEPS ================= -->
+<main class="pg" data-page="next-steps" hidden>
+<style>
+.ns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-bottom:clamp(56px,8vw,110px)}
+.ns a{position:relative;display:block;text-decoration:none;color:#fff;border-radius:10px;overflow:hidden;aspect-ratio:4/5;background:var(--ink)}
+.ns a img{width:100%;height:100%;object-fit:cover}
+.ns a span{position:absolute;inset:auto 0 0 0;padding:70px 20px 20px;background:linear-gradient(transparent,rgba(0,0,0,.78));font-weight:900;text-transform:uppercase;letter-spacing:-.04em;font-size:clamp(26px,3vw,40px);line-height:.95}
+.ns a small{display:block;font-family:var(--sans);font-weight:500;text-transform:none;letter-spacing:0;font-size:15px;margin-top:8px;opacity:.85}
+@media (max-width:760px){.ns{grid-template-columns:1fr 1fr}}
+</style>
+<section class="ph-head"><div class="wrap"><p class="label">Next steps</p><h1 class="caps">Take your<span class="it" style="display:block">next step.</span></h1><p class="lede">Everyone has something unique to offer. Here are the ways to grow in your faith and find your place.</p></div></section>
+<div class="wrap ns">
+<a href="https://livingwordmi.churchcenter.com/people/forms/965780" target="_blank" rel="noopener"><img src="img/smile.jpg" alt="" loading="lazy"><span>Connect Card<small>Tell us you were here</small></span></a>
+<a href="https://livingwordmi.churchcenter.com/people/forms/988734" target="_blank" rel="noopener"><img src="img/t-member.jpg" alt="" loading="lazy"><span>Membership Class<small>Make Living Word your church home</small></span></a>
+<a href="https://livingwordmi.churchcenter.com/people/forms/955187" target="_blank" rel="noopener"><img src="img/t-baptized.jpg" alt="" loading="lazy"><span>Get Baptized<small>Take the next step in your faith</small></span></a>
+<a href="#prayer"><img src="img/t-prayer.jpg" alt="" loading="lazy"><span>Get Prayer<small>We'll stand in faith with you</small></span></a>
+<a href="https://www.smtionline.com" target="_blank" rel="noopener"><img src="img/t-smti.jpg" alt="" loading="lazy"><span>SMTI<small>Supernatural Ministries Training Institute</small></span></a>
+<a href="#visit"><img src="img/visit-ext.jpg" alt="" loading="lazy" style="object-position:55% 50%"><span>Plan a Visit<small>Sundays 10 AM &amp; 6 PM, Thursdays 7 PM</small></span></a>
+</div>
+<section class="sec" style="padding-top:0"><div class="wrap"><h2 class="caps" style="font-size:clamp(40px,6vw,84px);margin-bottom:28px">Find your <span class="it">place.</span></h2>
+<div class="mgrid"><a class="min" href="#kids"><h3>Kids</h3><p>Classes and nursery during every service.</p><span class="go">Explore</span></a><a class="min" href="#youth"><h3>Youth</h3><p>Sundays at 5:30 PM.</p><span class="go">Explore</span></a><a class="min" href="#adults"><h3>Adults</h3><p>Everything we do for adults.</p><span class="go">Explore</span></a></div></div></section>
+</main>
+
+<!-- ================= MINISTRIES HUB ================= -->
+<main class="pg" data-page="ministries" hidden>
+<section class="ph-head"><div class="wrap"><p class="label">Ministries</p><h1 class="caps">For every<span class="it" style="display:block">age.</span></h1><p class="lede">From newborn through adulthood, there's a place for you here.</p></div></section>
+<section class="sec" style="padding-top:0"><div class="wrap"><div class="mgrid">
+<a class="min" href="#kids"><div class="ph"><img src="img/min-kids.jpg" alt="" loading="lazy"></div><h3>Kids</h3><p>Fun, safe, Bible-based ministry and a nursery, during every service.</p><span class="go">Explore Kids</span></a>
+<a class="min" href="#youth"><div class="ph"><img src="img/min-youth.jpg" alt="" loading="lazy"></div><h3>Youth</h3><p>Sunday nights at 5:30 PM, plus our annual youth conference, Invasion.</p><span class="go">Explore Youth</span></a>
+<a class="min" href="#adults"><div class="ph"><img src="img/min-adults.jpg" alt="" loading="lazy"></div><h3>Adults</h3><p>Services, Membership Class, SMTI, prayer and care.</p><span class="go">Explore Adults</span></a>
+</div></div></section>
+</main>
+
+<!-- ================= KIDS ================= -->
+<main class="pg" data-page="kids" hidden>
+<section class="ph-head"><div class="wrap"><p class="label">Kids</p><h1 class="caps">Kids<span class="it" style="display:block">in our community.</span></h1><p class="lede">Church can be a fun and exciting place to learn about life and God. Your kids will love it here.</p></div></section>
+<div class="wrap"><figure class="hero-img"><img src="img/kids-wide.jpg" alt="Child worshipping with raised hands" style="object-position:50% 40%"></figure></div>
+<section class="sec"><div class="wrap two">
+<div><h2 class="caps">Where do kids <span class="it">fit in?</span></h2></div>
+<div style="display:grid;gap:22px;font-size:20px;line-height:1.5">
+<p>At Living Word Church, we believe how we receive the little children is how we receive Christ. Kids' ministry is core to our church, raising up the next generation on a solid foundation.</p>
+<p class="muted">Children's classes and a nursery are available during each service. On Sundays, kids are dismissed after praise for fun, age-appropriate ministry in safe, secure environments led by trusted volunteers.</p>
+<div class="ctas"><a class="btn" href="#visit">Plan a visit</a><a class="btn line" href="#youth">Youth</a></div></div></div></section>
+</main>
+
+<!-- ================= YOUTH ================= -->
+<main class="pg" data-page="youth" hidden>
+<section class="ph-head"><div class="wrap"><p class="label">Youth</p><h1 class="caps">Youth<span class="it" style="display:block">nights.</span></h1><p class="lede">A space designed just for them to grow in faith, build friendships and have a blast.</p></div></section>
+<div class="wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><figure class="hero-img" style="aspect-ratio:1/1"><img src="img/yt-a.jpg" alt="Two students smiling"></figure><figure class="hero-img" style="aspect-ratio:1/1"><img src="img/yt-b.jpg" alt="Two students smiling"></figure></div>
+<section class="sec"><div class="wrap two">
+<div><h2 class="caps">Our weekly <span class="it">gatherings.</span></h2><p style="margin-top:20px;font-size:20px;line-height:1.4"><b>When:</b> Sundays, 5:30 PM<br><b>Where:</b> 2010 N Stark Road, Midland, MI</p></div>
+<div style="display:grid;gap:22px;font-size:20px;line-height:1.5"><p>Join us for our weekly Youth Group Nights. These gatherings are a time for worship, fellowship and fun. Each week we dive into relevant topics, engage in meaningful discussions, and enjoy games and activities that build community.</p></div></div></section>
+<section class="sec" style="padding-top:0"><div class="wrap two"><div><h2 class="caps">Youth <span class="it">service.</span></h2></div><div style="display:grid;gap:18px;font-size:20px;line-height:1.5"><p>Sunday nights are a full youth service: loud worship, a message made for students, and time to pray and connect with leaders and friends your age.</p><figure class="hero-img" style="aspect-ratio:3/2"><img src="img/worship2.jpg" alt="Youth service worship"></figure></div></div></section>
+<section class="dark"><div class="wrap" style="padding-block:clamp(64px,9vw,120px);display:grid;gap:28px">
+<div><p class="label" style="color:#9a9a9a">Our annual youth conference</p><h2 class="caps" style="font-size:clamp(64px,12vw,170px);margin-top:12px">Invasion</h2></div>
+<figure class="hero-img" style="margin:0"><img src="img/youth-conf.jpg" alt="Invasion youth conference worship"></figure>
+<div class="ctas"><a class="btn" href="https://invasion.net" target="_blank" rel="noopener">Learn more at invasion.net</a></div></div></section>
+</main>
+
+<!-- ================= ADULTS ================= -->
+<main class="pg" data-page="adults" hidden>
+<section class="ph-head"><div class="wrap"><p class="label">Adults</p><h1 class="caps">Grow.<span class="it" style="display:block">Serve. Belong.</span></h1><p class="lede">Everything we do for adults, in one place.</p></div></section>
+<div class="wrap"><figure class="hero-img"><img src="img/crowd.jpg" alt="Adults gathered for a service" style="object-position:50% 40%"></figure></div>
+<section class="sec"><div class="wrap">
+<style>.alist{list-style:none;margin:0;padding:0}.alist li{border-top:2px solid var(--ink)}.alist li:last-child{border-bottom:2px solid var(--ink)}
+.alist a,.alist div.row{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr) auto;gap:20px;align-items:center;padding:22px 0;text-decoration:none}
+.alist b{font-size:clamp(22px,2.6vw,32px);font-weight:900;text-transform:uppercase;letter-spacing:-.03em;line-height:1}.alist span{color:var(--muted)}.alist i{font-style:normal;font-weight:700;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+@media (max-width:760px){.alist a,.alist div.row{grid-template-columns:1fr;gap:6px}}</style>
+<ul class="alist">
+<li><div class="row"><b>Sunday services</b><span>10 AM and 6 PM. Worship, practical Bible teaching and ministry.</span><i></i></div></li>
+<li><div class="row"><b>Thursday service</b><span>7 PM. Midweek worship and the Word.</span><i></i></div></li>
+<li><a href="https://livingwordmi.churchcenter.com/people/forms/988734" target="_blank" rel="noopener"><b>Membership Class</b><span>Make Living Word your church home and find where you fit.</span><i>Sign up</i></a></li>
+<li><a href="https://www.smtionline.com" target="_blank" rel="noopener"><b>SMTI</b><span>Supernatural Ministries Training Institute. Training for the work of the ministry.</span><i>Learn more</i></a></li>
+<li><a href="#prayer"><b>Prayer &amp; care</b><span>A prayer team, a prayer line, and a Flock Care Minister to walk with you.</span><i>Get prayer</i></a></li>
+<li><a href="https://livingwordmi.churchcenter.com/people/forms/955187" target="_blank" rel="noopener"><b>Water baptism</b><span>A public declaration of your faith in Jesus.</span><i>Get baptized</i></a></li>
+<li><a href="#give"><b>Outreach &amp; giving</b><span>Serve our city and the world, including Heart of Saginaw.</span><i>See how</i></a></li>
+</ul></div></section>
+</main>
+
+<!-- ================= PRAYER ================= -->
+<main class="pg" data-page="prayer" hidden>
+<section class="ph-head"><div class="wrap two" style="align-items:center">
+<div><p class="label" style="color:var(--muted)">Prayer</p><h1 class="caps" style="font-size:clamp(46px,8vw,112px);margin-top:16px">Prayer<span class="it" style="display:block;font-size:1.1em">changes things.</span></h1>
+<p class="lede" style="font-size:20px;color:var(--muted);max-width:40ch;margin-top:22px;line-height:1.4">You're not alone. Call 989-835-4562 and leave a voicemail with your prayer request, or send it online. Our prayer team listens, prays and stands in faith with you. Whatever you're facing, we're here.</p>
+<div class="ctas" style="margin-top:28px"><a class="btn" href="https://livingwordmi.churchcenter.com/people/forms/750697?open-in-church-center-modal=true" target="_blank" rel="noopener">Request prayer</a><a class="btn line" href="https://livingwordmi.churchcenter.com/people/forms/965780" target="_blank" rel="noopener">Talk to a pastor</a></div></div>
+<figure class="hero-img" style="aspect-ratio:4/5"><img src="img/prayer-hero.jpg" alt="Ministers praying for people"></figure></div></section>
+</main>
+
+<!-- ================= GIVE ================= -->
+<main class="pg" data-page="give" hidden>
+<section class="ph-head"><div class="wrap"><p class="label">Giving</p><h1 class="caps">The power of<span class="it" style="display:block">generosity.</span></h1><p class="lede">Your support empowers us to keep spreading love, hope and compassion to our community and beyond.</p><div class="ctas" style="margin-top:28px"><a class="btn" href="http://pushpay.com/g/livingwordchurchmi" target="_blank" rel="noopener">Give now</a></div></div></section>
+<div class="wrap"><figure class="hero-img"><img src="img/give-team.jpg" alt="Outreach team serving" style="object-position:50% 60%"></figure></div>
+<section class="sec"><div class="wrap two">
+<div><p class="label" style="color:var(--muted)">Giving highlight</p><h2 class="caps" style="margin-top:12px">Heart of <span class="it">Saginaw.</span></h2><p style="margin-top:20px;font-size:20px;line-height:1.5;color:var(--muted)">Heart of Saginaw is a faith-based non-profit that reaches out to the children and teens within the inner city of Saginaw.</p></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px"><figure style="margin:0;border-radius:10px;overflow:hidden;aspect-ratio:4/5"><img src="img/saginaw-2.jpg" alt="Outreach in Saginaw" style="width:100%;height:100%;object-fit:cover" loading="lazy"></figure><figure style="margin:0;border-radius:10px;overflow:hidden;aspect-ratio:4/5"><img src="img/heart.jpg" alt="Heart of Saginaw sign" style="width:100%;height:100%;object-fit:cover" loading="lazy"></figure></div></div></section>
+<section class="sec" style="padding-top:0"><div class="wrap"><h2 class="caps" style="font-size:clamp(40px,6vw,84px);margin-bottom:28px">Why do <span class="it">we give?</span></h2><p style="font-size:20px;max-width:56ch;color:var(--muted);margin-bottom:36px">Every donation, no matter the size, makes a difference. We believe Jesus calls us to radical generosity, so we give out of the gladness of our hearts.</p>
+<div class="facts4" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0">
+<div class="fact"><h3>Supporting our ministries</h3><p>Your gifts run the programs and ministries that uplift individuals and families in our community.</p></div>
+<div class="fact"><h3>Empowering outreach</h3><p>We reach those in need, locally and globally, with food, shelter and hope.</p></div>
+<div class="fact"><h3>Equipping our place of worship</h3><p>Your gifts keep our building a welcoming, safe space for worship, prayer and community events.</p></div></div></div></section>
+</main>
+
+<!-- ================= STORY ================= -->
+<main class="pg" data-page="story" hidden>
+<section class="ph-head"><div class="wrap"><p class="label">Our story</p><h1 class="caps">Our<span class="it" style="display:block">story.</span></h1></div></section>
+<section class="sec" style="padding-top:0"><div class="wrap two">
+<div><h2 class="caps">Beginnings</h2></div>
+<div style="display:grid;gap:20px;font-size:20px;line-height:1.5"><p>Living Word Church began with a call from the battlefield. While serving in Vietnam, Pastor Mark T. Barclay received a life-changing call from God. After returning to California and attending Bible college, he was led to start a church, not in California, but back in his home state of Michigan, about an hour from where he grew up. In 1981, Living Word Church was founded in Midland.</p><p class="muted">The church quickly grew, and eventually the building we meet in today was built. What started as a step of obedience has become a strong, faith-filled church committed to teaching God's Word, raising up believers and reaching the world with the Gospel.</p></div></div></section>
+<section class="dark"><div class="wrap" style="padding-block:clamp(56px,8vw,110px)">
+<style>.old{columns:3;column-gap:12px}.old figure{margin:0 0 12px;break-inside:avoid}.old img{width:100%;border-radius:6px}.old figcaption{color:#9a9a9a;font-size:14px;margin-top:8px}@media (max-width:760px){.old{columns:2}}</style>
+<h2 class="caps" style="font-size:clamp(40px,6vw,84px);margin-bottom:32px">From the <span class="it">archive.</span></h2>
+<div class="old">
+<figure><img src="img/a-dedication.jpg" alt="Church dedication congregation, May 1981" loading="lazy"><figcaption>Church dedication, May 1981</figcaption></figure>
+<figure><img src="img/a-jaycee.jpg" alt="Jaycee Hall" loading="lazy"><figcaption>Jaycee Hall</figcaption></figure>
+<figure><img src="img/a-mtb-preach.jpg" alt="Preaching in the early days" loading="lazy"><figcaption>Preaching the Word</figcaption></figure>
+<figure><img src="img/a-1980-crowd.jpg" alt="Gathering outside" loading="lazy"><figcaption>The early years</figcaption></figure>
+<figure><img src="img/a-frame.jpg" alt="Building going up" loading="lazy"><figcaption>The building goes up</figcaption></figure>
+<figure><img src="img/a-lake.jpg" alt="Baptism at the lake, 1980" loading="lazy"><figcaption>Baptism at the lake, 1980</figcaption></figure>
+<figure><img src="img/a-lot.jpg" alt="Sunday at the church" loading="lazy"><figcaption>Sunday at the church</figcaption></figure>
+<figure><img src="img/a-teach.jpg" alt="Teaching at a seminar" loading="lazy"><figcaption>Teaching at SMTI</figcaption></figure>
+<figure><img src="img/a-smti-bap.jpg" alt="SMTI baptism practice" loading="lazy"><figcaption>SMTI baptism practice</figcaption></figure>
+<figure><img src="img/a-family.jpg" alt="A church family" loading="lazy"><figcaption>Church family</figcaption></figure>
+</div></div></section>
+<section class="sec"><div class="wrap"><div class="two">
+<div><h2 class="caps">Who we are <span class="it">today.</span></h2></div>
+<div style="display:grid;gap:20px;font-size:20px;line-height:1.5"><p>Today, Living Word Church is a thriving, Spirit-filled community with one clear focus: Jesus Christ. We're a family of believers who have found real hope in Him, and our heart is to help as many people as possible experience that same freedom and transformation.</p><p class="muted">We're a "Book of Acts" church, where the Word is taught boldly, the Spirit of God moves freely, and people are regularly sent out into ministry, both locally and globally. Many missionaries, ministers and leaders have been raised up here.</p><p class="muted">Our services are marked by powerful worship, practical and uncompromised Bible teaching, and a strong sense of God's presence. We also provide vibrant ministry for children and youth, from newborn through high school.</p><p><b>We are a non-denominational, Spirit-filled, Word of Faith church, rooted in truth, alive in the Spirit, and passionate about people.</b></p>
+<div class="ctas"><a class="btn" href="#leadership">Meet our leaders</a><a class="btn line" href="#beliefs">What we believe</a></div></div></div><div class="modern" style="margin-top:clamp(32px,5vw,56px)"><style>.modern{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.modern figure{margin:0;border-radius:10px;overflow:hidden;aspect-ratio:4/5;background:var(--ink)}.modern img{width:100%;height:100%;object-fit:cover}.modern .wide{grid-column:1/-1;aspect-ratio:21/9}@media(max-width:640px){.modern{grid-template-columns:1fr 1fr}.modern .wide{aspect-ratio:16/10}}</style>
+<figure class="wide"><img src="img/w-sanct.jpg" alt="Worship in our sanctuary" loading="lazy"></figure>
+<figure><img src="img/w-1854.jpg" alt="Serving during the offering" loading="lazy"></figure>
+<figure><img src="img/w-8531.jpg" alt="Dr. Mark Barclay" loading="lazy"></figure>
+<figure><img src="img/w-1473.jpg" alt="Worship leader in prayer" loading="lazy"></figure>
+<figure><img src="img/w-josh.jpg" alt="Josh Barclay teaching" loading="lazy"></figure>
+<figure><img src="img/w-3514.jpg" alt="A minister smiling" loading="lazy"></figure>
+<figure><img src="img/w-0823.jpg" alt="Woman sharing at the microphone" loading="lazy"></figure></div>
+</div></section>
+</main>
+
+<!-- ================= LEADERSHIP ================= -->
+<main class="pg" data-page="leadership" hidden>
+<section class="ph-head"><div class="wrap"><p class="label">Leadership</p><h1 class="caps">Meet our<span class="it" style="display:block">ministry leaders.</span></h1><p class="lede">We're here to serve you. Our team of pastors and staff provide spiritual guidance and support to help you on your faith journey.</p></div></section>
+<section class="sec" style="padding-top:0"><div class="wrap"><div class="mgrid">
+<div class="min"><div class="ph"><img src="img/l-mark.jpg" alt="Dr. Mark Barclay" loading="lazy"></div><h3>Dr. Mark Barclay</h3><p>Senior Pastor</p></div>
+<div class="min"><div class="ph"><img src="img/l-josh.jpg" alt="Josh Barclay" loading="lazy"></div><h3>Josh Barclay</h3><p>Assistant Minister</p></div>
+<div class="min"><div class="ph"><img src="img/l-ryan.jpg" alt="Ryan Schneider" loading="lazy"></div><h3>Ryan Schneider</h3><p>Flock Care Minister</p></div>
+</div></div></section>
+</main>
+
+<!-- ================= KNOW JESUS ================= -->
+<main class="pg" data-page="know-jesus" hidden>
+<section class="ph-head"><div class="wrap"><p class="label">Know Jesus</p><h1 class="caps">Get to know<span class="it" style="display:block">Jesus.</span></h1><p class="lede">Knowing Jesus Christ is the most important decision you can make. Whether you're exploring for the first time or deepening your walk, we're here to walk with you.</p></div></section>
+<div class="wrap"><figure class="hero-img"><img src="img/jesus.jpg" alt="A woman worshipping with raised hands"></figure></div>
+<section class="sec"><div class="wrap two">
+<div><h2 class="caps">Who is <span class="it">Jesus?</span></h2></div>
+<div style="display:grid;gap:20px;font-size:20px;line-height:1.5"><p>Jesus Christ is the central figure of the Christian faith. He is the Son of God, who came to earth to reveal God's love, offer forgiveness of sins, and provide a way for us to have a personal relationship with God. Through His life, death and resurrection, Jesus demonstrated God's perfect love and grace toward humanity.</p>
+<h3 style="font-size:28px;font-weight:900;text-transform:uppercase;letter-spacing:-.03em;margin-top:12px">Why follow Jesus?</h3><p class="muted">Following Jesus is about more than believing in Him. It's about surrendering your life to Him and experiencing His life-transforming power. You discover purpose, hope and joy regardless of your circumstances. He offers forgiveness for your past, meaning for your present and assurance for your future.</p></div></div></section>
+<section class="sec dark"><div class="wrap"><h2 class="caps" style="font-size:clamp(40px,6vw,84px);margin-bottom:32px">How to become <span class="it">a Christian.</span></h2>
+<style>.five{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;counter-reset:f}.five li{counter-increment:f;border-top:2px solid #fff;padding-top:14px}.five li::before{content:counter(f);display:block;font-family:var(--serif);font-style:italic;font-size:44px;line-height:1;margin-bottom:8px}.five b{display:block;font-size:20px;text-transform:uppercase;letter-spacing:-.02em;line-height:1.1}.five span{display:block;color:#bdbdbd;font-size:15px;margin-top:8px}@media (max-width:900px){.five{grid-template-columns:1fr 1fr}}@media (max-width:520px){.five{grid-template-columns:1fr}}</style>
+<ol class="five">
+<li><b>Acknowledge your need</b><span>Recognize your need for a Savior and that you are a sinner in need of God's forgiveness. (Romans 3:23)</span></li>
+<li><b>Believe in Jesus</b><span>Believe that Jesus died on the cross for your sins and rose from the dead, offering you eternal life. (John 3:16)</span></li>
+<li><b>Repent &amp; confess</b><span>Turn away from a life lived apart from God, and confess Jesus as your Lord and Savior. (Acts 3:19)</span></li>
+<li><b>Receive Jesus</b><span>Invite Jesus into your heart and life, surrendering to His lordship. (Revelation 3:20)</span></li>
+<li><b>Follow Jesus</b><span>Commit to following Him as Lord, living a life that honors and glorifies Him. (Luke 9:23)</span></li>
+</ol></div></section>
+<section class="sec"><div class="wrap two">
+<div><h2 class="caps">Ready to <span class="it">follow Him?</span></h2></div>
+<div style="display:grid;gap:22px;font-size:20px;line-height:1.5"><p>If you're ready to follow Jesus, let us know so we can celebrate with you.</p><div class="ctas"><a class="btn" href="https://livingwordmi.churchcenter.com/people/forms/990118" target="_blank" rel="noopener">I have decided</a><a class="btn line" href="https://livingwordmi.churchcenter.com/people/forms/990128" target="_blank" rel="noopener">I have a question</a></div>
+<h3 style="font-size:28px;font-weight:900;text-transform:uppercase;letter-spacing:-.03em;margin-top:18px">Water baptism</h3><p class="muted">Water baptism is a public declaration of your faith in Jesus, a powerful moment where you outwardly express the inward change He's made in your life. When you're ready, schedule your baptism.</p><div class="ctas"><a class="btn line" href="https://livingwordmi.churchcenter.com/people/forms/955187" target="_blank" rel="noopener">Schedule my baptism</a></div></div></div></section>
+</main>
+
+<!-- ================= BELIEFS ================= -->
+<main class="pg" data-page="beliefs" hidden>
+<section class="ph-head"><div class="wrap"><p class="label">What we believe</p><h1 class="caps">Our values<span class="it" style="display:block">&amp; beliefs.</span></h1><p class="lede">Our mission is to love God, love others, and share the good news of Jesus Christ.</p></div></section>
+<section class="sec" style="padding-top:0"><div class="wrap">
+<h2 class="caps" style="font-size:clamp(36px,5vw,64px);margin-bottom:28px">Values</h2>
+<div class="facts4" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 clamp(56px,8vw,100px)">
+<div class="fact"><h3>Love</h3><p>We are committed to loving God and loving others, and to be known for our love for one another.</p></div>
+<div class="fact"><h3>Worship</h3><p>We strive to glorify God through worship rooted in scripture that draws us closer to Him.</p></div>
+<div class="fact"><h3>Service</h3><p>We serve our community and those in need through physical and spiritual acts of love and kindness.</p></div>
+<div class="fact"><h3>Evangelism</h3><p>We spread the good news of Jesus Christ to all people, through both deed and word.</p></div>
+<div class="fact"><h3>Discipleship</h3><p>We disciple others in the faith, helping them grow in their understanding of the Bible and their relationship with God.</p></div>
+<div class="fact"><h3>Stewardship</h3><p>We are wise stewards of the resources God has given us, meeting the needs of the church and community.</p></div>
+<div class="fact"><h3>Unity</h3><p>We foster unity in diversity, standing together as a church family united in sharing God's love.</p></div>
+<div class="fact"><h3>Holiness</h3><p>We strive to be a holy people, living in obedience to God's Word and surrender to the Holy Spirit.</p></div>
+<div class="fact"><h3>Mission</h3><p>We seek to fulfill the Great Commission, making disciples of Jesus Christ in our region and beyond.</p></div></div>
+<h2 class="caps" style="font-size:clamp(36px,5vw,64px);margin-bottom:28px">Beliefs</h2>
+<details class="faq" open><summary>The Trinity</summary><p>We believe God is one, existing in three persons: Father, Son and Holy Spirit. The three persons are distinct and unified, working together in perfect harmony to create and sustain the world.</p></details>
+<details class="faq"><summary>The Bible</summary><p>We believe in the divine inspiration of the Bible, that it is the true and inspired Word of God. It is our standard for life, a living guide full of God's wisdom.</p></details>
+<details class="faq"><summary>Jesus</summary><p>We believe in Jesus Christ, the Son of God, the Word made flesh. He was sent to be the ultimate sacrifice for our sins so that we could enjoy eternal life with Him. His resurrection is proof of His deity and the promise of eternal life for all who believe.</p></details>
+<details class="faq"><summary>Salvation</summary><p>We believe in salvation through faith in Jesus Christ and repentance of our sins. We are saved by grace and not by any works of our own, and God's love and grace are always available to us.</p></details>
+<details class="faq"><summary>Baptism</summary><p>We believe in the importance of baptism. It symbolizes a believer's commitment to Jesus and is an outward act of confessing our faith in Him.</p></details>
+<details class="faq"><summary>The Holy Spirit</summary><p>We believe in the Holy Spirit, the third person of the Trinity, who is the source of our comfort, guidance and strength. He gives gifts such as wisdom, knowledge, healing, miracles, tongues and prophecy so that we can serve God and spread His love.</p></details>
+<details class="faq"><summary>The Church</summary><p>We believe the Church is a holy assembly of believers, united in faith and love, called to serve and to proclaim the gospel of Jesus Christ to all people.</p></details>
+<details class="faq"><summary>Prayer</summary><p>We believe in the power of prayer, both individually and together, as an expression of faith in God's work in our lives. We pray for guidance, strength, healing, protection, and for our families, friends and community.</p></details>
+</div></section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<style>
+footer{border-top:1px solid var(--line);padding-block:56px 72px;font-size:14px}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}
+.foot .label{color:var(--muted);margin-bottom:10px;display:block}.foot a{display:block;text-decoration:none;line-height:1.9}.foot a:hover{text-decoration:underline}
+.foot .big{font-size:clamp(30px,4vw,48px);font-weight:900;text-transform:uppercase;letter-spacing:-.045em;line-height:.9}.foot .big i{font-family:var(--serif);font-weight:400;font-size:1.15em;letter-spacing:-.01em;text-transform:none}
+.legal{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:760px){.foot{grid-template-columns:1fr 1fr}.foot>:first-child{grid-column:1/-1}}
+</style>
+<footer><div class="wrap">
+<div class="foot">
+<div><div class="big"><span data-b="word1">Living Word</span> <i data-b="word2">Church</i></div><p style="margin-top:14px;color:var(--muted)">2010 North Stark Road<br>Midland, Michigan 48642<br>Sundays 10 AM &amp; 6 PM · Thursdays 7 PM</p><p style="margin-top:10px"><a href="tel:+19898327547" style="display:inline">+1 989-832-7547</a><br><a href="mailto:info@mbmmail.com" style="display:inline">info@mbmmail.com</a></p></div>
+<div><span class="label">Explore</span><a href="#visit">Plan a Visit</a><a href="#watch">Watch</a><a href="#next-steps">Next Steps</a><a href="#know-jesus">Know Jesus</a><a href="#prayer">Prayer</a><a href="#give">Giving</a></div>
+<div><span class="label">About</span><a href="#story">Our Story</a><a href="#leadership">Leadership</a><a href="#beliefs">What We Believe</a><a href="#kids">Kids</a><a href="#youth">Youth</a><a href="#adults">Adults</a></div>
+<div><span class="label">Follow</span><a href="https://www.facebook.com/livingwordchurchmidland" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/livingwordchurchmidland/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@LivingWordChurchMidland" target="_blank" rel="noopener">YouTube</a></div>
+</div>
+<p class="legal">&copy; 2026 <span data-b="full">Living Word Church</span>. All rights reserved.</p>
+</div></footer>
+
+<!-- live modal -->
+<style>
+.modal{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.82);display:grid;place-items:center;padding:20px}
+.modal-card{width:min(100%,960px);background:#000;color:#fff;border-radius:14px;overflow:hidden}
+.modal-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px}.modal-top b{font-size:15px}
+.modal-top button{background:#222;color:#fff;border:0;border-radius:99px;width:34px;height:34px;font-size:18px;cursor:pointer}
+.player{aspect-ratio:16/9;background:#111;max-width:100%}
+.player .fb{height:100%;display:grid;place-items:center;align-content:center;gap:18px;text-align:center;padding:24px}
+.player .fb h3{font-size:clamp(32px,5vw,56px);font-weight:900;text-transform:uppercase;letter-spacing:-.04em;line-height:.9}
+.player .fb .btn{background:#fff;color:#000;border-color:#fff}.player .fb .btn.line{background:transparent;color:#fff}
+.switch{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;gap:4px;padding:4px;border-radius:99px;background:rgba(255,255,255,.94);border:1px solid var(--line);box-shadow:0 8px 30px rgba(0,0,0,.15)}
+.switch button{font:inherit;font-size:12px;font-weight:700;border:0;border-radius:99px;padding:8px 12px;background:transparent;color:var(--muted);cursor:pointer;white-space:nowrap}
+.switch button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+</style>
+<div class="modal" data-modal hidden><div class="modal-card" role="dialog" aria-modal="true" aria-label="Watch live"><div class="modal-top"><b>Living Word Church · Live</b><button type="button" data-close-live aria-label="Close">&times;</button></div>
+<div class="player"><div class="fb"><h3>Watch the service</h3><p style="color:#bdbdbd;max-width:36ch">Sundays 10 AM &amp; 6 PM, Thursdays 7 PM (Eastern). Tap below to join live or watch a past service.</p><div class="ctas c"><a class="btn" href="https://www.youtube.com/@LivingWordChurchMidland/live" target="_blank" rel="noopener">Watch live on YouTube</a><a class="btn line" href="https://www.youtube.com/@LivingWordChurchMidland" target="_blank" rel="noopener">Past services</a></div></div></div></div></div>
+<div class="switch" data-switch hidden aria-label="Preview options"><button type="button" data-brand="living" aria-pressed="true">Living Word</button><button type="button" data-brand="legacy" aria-pressed="false">Legacy</button><button type="button" data-test-live aria-pressed="false">Live popup</button></div>
+
+<script>
+(function(){
+var BR={living:{word1:'Living Word',word2:'Church',full:'Living Word Church',eyebrow:'Living Word Church · Midland, Michigan'},legacy:{word1:'Legacy',word2:'Church',full:'Legacy Church',eyebrow:'Legacy Church · Midland, Michigan'}};
+function brand(k){var b=BR[k]||BR.living;document.querySelectorAll('[data-b]').forEach(function(e){e.textContent=b[e.getAttribute('data-b')]});document.title=b.full;document.querySelectorAll('[data-brand]').forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-brand')===k)})}
+var pages=[].slice.call(document.querySelectorAll('.pg')),names=pages.map(function(p){return p.getAttribute('data-page')});
+function route(){var h=(location.hash||'').replace('#','');if(names.indexOf(h)<0)h='home';pages.forEach(function(p){p.hidden=p.getAttribute('data-page')!==h});document.querySelectorAll('[data-nav]').forEach(function(a){if(a.getAttribute('data-nav')===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});drawer.hidden=true;window.scrollTo(0,0)}
+var drawer=document.querySelector('[data-drawer]');
+document.querySelectorAll('[data-menu]').forEach(function(b){b.addEventListener('click',function(){drawer.hidden=false})});
+document.querySelector('[data-menu-close]').addEventListener('click',function(){drawer.hidden=true});
+drawer.addEventListener('click',function(e){if(e.target.tagName==='A')drawer.hidden=true});
+window.addEventListener('hashchange',route);route();
+var modal=document.querySelector('[data-modal]');
+function open(){modal.hidden=false}function close(){modal.hidden=true}
+document.addEventListener('click',function(e){if(e.target.closest('[data-open-live]'))open();else if(e.target.closest('[data-close-live]')||e.target===modal)close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();drawer.hidden=true}});
+var bar=document.querySelector('[data-live-bar]'),nm=document.querySelector('[data-live-name]'),force=false;
+function live(){try{var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Detroit',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});var m=(+o.hour%24)*60+ +o.minute,d=o.weekday,n=null;
+if(d==='Sun'&&m>=600&&m<720)n='Sunday Morning Service';else if(d==='Sun'&&m>=1080&&m<1200)n='Sunday Evening Service';else if(d==='Thu'&&m>=1140&&m<1260)n='Thursday Service';
+if(force&&!n)n='Sunday Service';if(n){nm.textContent=n;bar.hidden=false}else bar.hidden=true}catch(x){bar.hidden=true}}
+live();setInterval(live,60000);
+var sw=document.querySelector('[data-switch]'),host=location.hostname;
+if(!/livingwordchurch\.com|legacychurchmidland\.com/.test(host))sw.hidden=false;
+sw.addEventListener('click',function(e){var b=e.target.closest('[data-brand]');if(b)brand(b.getAttribute('data-brand'));var t=e.target.closest('[data-test-live]');if(t){force=!force;t.setAttribute('aria-pressed',force);live()}});
+var reel=document.querySelector('[data-reel]');
+function sc(d){reel.scrollBy({left:d*Math.max(280,reel.clientWidth*.7),behavior:'smooth'})}
+document.querySelector('[data-reel-prev]').addEventListener('click',function(){sc(-1)});document.querySelector('[data-reel-next]').addEventListener('click',function(){sc(1)});
+reel.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){sc(1)}if(e.key==='ArrowLeft'){sc(-1)}});
+})();
+</script>
+</body>
+</html>
